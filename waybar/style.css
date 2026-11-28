@@ -11,7 +11,7 @@ window#waybar { background: transparent; }
 
 /* ortak cam görünüm */
 #custom-launcher, #custom-power,
-#workspaces, #clock, #language, #audio, #network, #tray {
+#workspaces, #clock, #language, #system, #pulseaudio, #tray {
   background: rgba(0, 0, 0, 0.62);
   color: #f2f2f2;
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -19,21 +19,32 @@ window#waybar { background: transparent; }
   transition: background 150ms ease, color 150ms ease;
 }
 
-/* yuvarlak butonlar */
-#custom-launcher, #custom-power, #network {
-  min-width: 28px;
+/* yuvarlak butonlar (26x26 + 2px kenarlık = tam daire) */
+#custom-launcher, #custom-power {
+  min-width: 26px;
   min-height: 26px;
 }
 
-/* arch logosunu tam ortala (gerekirse padding değerlerini 1px oynat) */
+/* arch logosu: yazı tipi yerine SVG resim, her zaman tam ortada.
+   arch.svg ve arch-dark.svg dosyaları style.css ile aynı klasörde olmalı. */
 #custom-launcher {
-  font-size: 15px;
-  padding: 0 1px 1px 0;
+  background-image: url("arch.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 14px 14px;
+}
+#custom-launcher:hover {
+  background-color: rgba(255, 255, 255, 0.92);
+  background-image: url("arch-dark.svg");
 }
 
 #clock { padding: 0 16px; }
 #tray  { padding: 0 10px; }
 #language { padding: 0 12px; }
+
+/* CPU · RAM */
+#system { padding: 0 8px; }
+#cpu, #memory { padding: 0 6px; }
 
 /* workspace: aktif olan beyaz hap, geçişte genişleyerek kayar */
 #workspaces { padding: 0 4px; }
@@ -58,41 +69,15 @@ window#waybar { background: transparent; }
   padding: 0 16px;
 }
 
-/* ses: ikon + hover'da açılan slider */
-#audio { padding: 0 4px; }
-#pulseaudio {
-  min-width: 24px;
-  min-height: 24px;
-  border-radius: 12px;
-  background: transparent;
-  transition: background 150ms ease, color 150ms ease;
-}
+/* ses: ikon + yüzde, kaydır = ses, tıkla = sessiz */
+#pulseaudio { padding: 0 12px; }
+#pulseaudio.muted { color: rgba(255, 255, 255, 0.55); }
 #pulseaudio:hover {
   background: rgba(255, 255, 255, 0.92);
   color: #000000;
 }
-#pulseaudio-slider {
-  margin: 0 8px 0 6px;
-}
-#pulseaudio-slider slider {
-  min-height: 12px;
-  min-width: 12px;
-  background: #ffffff;
-  border-radius: 6px;
-  box-shadow: none;
-}
-#pulseaudio-slider trough {
-  min-height: 4px;
-  min-width: 90px;
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 2px;
-}
-#pulseaudio-slider highlight {
-  background: #ffffff;
-  border-radius: 2px;
-}
 
-#custom-launcher:hover, #custom-power:hover, #network:hover {
+#custom-power:hover, #clock:hover, #language:hover {
   background: rgba(255, 255, 255, 0.92);
   color: #000000;
 }
